@@ -1,0 +1,759 @@
+
+[1m== Log de diagnostico ==[0m
+Archivo de log: /home/example-user/ak820-bt-logs/ak820-bt-20260709-152645.log
+Inicio de corrida: 2026-07-09 15:26:45
+Usuario: example-user
+Host: ubuntu-laptop
+Kernel: Linux ubuntu-laptop 7.0.0-27-generic #27-Ubuntu SMP PREEMPT_DYNAMIC Thu Jun 18 19:13:49 UTC 2026 x86_64 GNU/Linux
+
+[1m== Comprobaciones iniciales ==[0m
+
+[1m== Servicio bluetoothd ==[0m
+[OK] bluetooth.service esta activo.
+● bluetooth.service - Bluetooth service
+     Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-07-09 14:56:37 -04; 30min ago
+ Invocation: 65a24aa186fa44d4b537b9301306111c
+       Docs: man:bluetoothd(8)
+   Main PID: 6619 (bluetoothd)
+     Status: "Running"
+      Tasks: 1 (limit: 34502)
+
+[1m== Adaptador y rfkill ==[0m
+2: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+[OK] Bluetooth no aparece bloqueado por rfkill.
+Controller BC:09:1B:FD:B8:0C (public)
+	Manufacturer: 0x0002 (2)
+	Version: 0x0d (13)
+	Name: ubuntu-laptop
+	Alias: ubuntu-laptop
+	Class: 0x007c010c (8126732)
+	Powered: yes
+	PowerState: on
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+	Pairable: no
+	UUID: Message Notification Se.. (00001133-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX Object Push          (00001105-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (03b80e5a-ede8-4b33-a751-6ce34ec4c700)
+	UUID: Message Access Server     (00001132-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (00005005-0000-1000-8000-0002ee000001)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+	UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: Phonebook Access Client   (0000112e-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree Audio Gateway   (0000111f-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX File Transfer        (00001106-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	Modalias: usb:v1D6Bp0246d0555
+	Discovering: yes
+	Roles: central
+	Roles: peripheral
+Advertising Features:
+	ActiveInstances: 0x00 (0)
+	SupportedInstances: 0x0c (12)
+	SupportedIncludes: tx-power
+	SupportedIncludes: appearance
+	SupportedIncludes: local-name
+	SupportedSecondaryChannels: 1M
+	SupportedSecondaryChannels: 2M
+	SupportedSecondaryChannels: Coded
+	SupportedCapabilities.MinTxPower: 0xffffffde (-34)
+	SupportedCapabilities.MaxTxPower: 0x000a (10)
+	SupportedCapabilities.MaxAdvLen: 0xfb (251)
+	SupportedCapabilities.MaxScnRspLen: 0xfb (251)
+	SupportedFeatures: CanSetTxPower
+	SupportedFeatures: HardwareOffload
+[OK] El controlador Bluetooth esta encendido.
+
+[1m== Registros AK820 ya conocidos por BlueZ ==[0m
+[INFO] No hay registros AK820 visibles en bluetoothctl devices.
+
+[1m== Prepara el teclado ==[0m
+Usa el canal 2 del AK820 para Kubuntu.
+
+1. Cambia el teclado al canal Bluetooth 2.
+2. Ponlo en modo emparejamiento del canal 2:
+   mantén Fn + W varios segundos, hasta que el indicador del canal 2 parpadee rapido.
+3. No uses el canal 1, porque esta asociado a Windows 11.
+4. No uses el canal 3, porque esta asociado a tu PC de trabajo.
+
+Notas:
+- El canal 2 observado antes fue: DC:57:10:AF:6D:85 con nombre "AK820 5.1-2".
+- La MAC DC:57:14:AF:6D:85 probablemente corresponde al canal 3.
+  No se usara salvo que aparezca explicitamente con nombre "AK820 5.1-2".
+
+[1m== Escaneo ==[0m
+¿Quieres iniciar el escaneo Bluetooth ahora? [s/N]: Segundos de escaneo [45]: [ADVERTENCIA] El adaptador ya estaba en discovery antes de iniciar. Puede ser KDE/Bluedevil u otra terminal bluetoothctl.
+[INFO] Iniciando discovery. Se consultara bluetoothctl devices y se filtrara AK820.
+[INFO] Apenas aparezca "AK820 5.1-2", se detendra el escaneo antes de emparejar.
+[AK820] Device DC:57:10:AF:6D:85 AK820 5.1-2
+[INFO] Deteniendo discovery por seguridad antes del pairing.
+[OK] Detectado AK820 5.1-2 con MAC DC:57:10:AF:6D:85.
+
+[1m== Registro local de BlueZ para esta MAC ==[0m
+[ADVERTENCIA] Existe un registro local para DC:57:10:AF:6D:85:
+Device DC:57:10:AF:6D:85 (random)
+	Name: AK820 5.1-2
+	Alias: AK820 5.1-2
+	Appearance: 0x03c1 (961)
+	Icon: input-keyboard
+	Paired: no
+	Bonded: no
+	Trusted: no
+	Blocked: no
+	Connected: no
+	WakeAllowed: no
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Human Interface Device    (00001812-0000-1000-8000-00805f9b34fb)
+	RSSI: 0xffffffc8 (-56)
+	AdvertisingFlags:
+  05                                               .               
+[ADVERTENCIA] Eliminar solo esta MAC puede resolver registros locales corruptos de BlueZ.
+¿Quieres ejecutar 'bluetoothctl remove DC:57:10:AF:6D:85' antes de emparejar? [s/N]: [[0;91mDEL[0m] Device DC:57:10:AF:6D:85 AK820 5.1-2
+Device has been removed
+
+[1m== Discovery antes del pairing ==[0m
+[ADVERTENCIA] El adaptador sigue en Discovering: yes despues de pedir scan off.
+[ADVERTENCIA] Esto normalmente viene de KDE/Bluedevil, la app de Bluetooth abierta, o otra terminal bluetoothctl.
+[ADVERTENCIA] Cierra Preferencias Bluetooth/Bluedevil si esta abierto antes de continuar.
+¿Quieres continuar de todos modos? [s/N]: 
+[1m== Emparejamiento ==[0m
+Instrucciones durante el pairing:
+- Si aparece una solicitud yes/no, el asistente la mostrara y enviara "yes".
+- Si aparece un PIN/passkey, escribe ese codigo en el teclado AK820 y presiona Enter en el AK820.
+- El modo pairing del AK820 dura poco. El asistente te avisara exactamente cuando activarlo.
+[INFO] Ejecutando secuencia con agente DisplayYesNo: agent, default-agent, pairable on, pair, trust, connect, info.
+Waiting to connect to bluetoothd...[19P[0;94m[bluetoothctl]> [0m[0;94m[DA V2 X]> [0m[K[K[[0;92mNEW[0m] Media /org/bluez/hci0 
+[0;94m[DA V2 X]> [0m[K	SupportedUUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K	SupportedUUIDs: 0000110b-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[KAgent registered
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Controller BC:09:1B:FD:B8:0C Pairable: yes
+[0;94m[DA V2 X]> [0m[Khci0 new_settings: powered bondable ssp br/edr le secure-conn wide-band-speech cis-central cis-peripheral ll-privacy 
+[0;94m[DA V2 X]> [0magent DisplayYesNo
+Agent is already registered
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device C8:A6:EF:03:D5:59 RSSI: 0xffffffa0 (-96)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device C8:A6:EF:03:D5:59 Class: 0x000c043c (787516)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device C8:A6:EF:03:D5:59 Icon: audio-card
+default-agent
+[0;94m[DA V2 X]> [0m[KDefault agent request successful
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa8 (-88)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffaa (-86)
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffaa (-86)
+[0;94m[DA V2 X]> [0mpairable on
+[0;94m[DA V2 X]> [0m[KChanging pairable on succeeded
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 80:8A:BD:1C:17:61 RSSI: 0xffffffa3 (-93)
+[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffffa8 (-88)
+
+[1m== Ventana de pairing del AK820 ==[0m
+Activa el modo emparejamiento AHORA, justo antes del intento con agente DisplayYesNo:
+
+1. Selecciona canal Bluetooth 2 en el AK820.
+2. Mantén Fn + W hasta que el indicador del canal 2 parpadee rapido.
+3. Cuando ya este parpadeando rapido, presiona Enter aqui.
+
+Despues de Enter, el asistente hara un redescubrimiento corto, apagara discovery y enviara "pair" inmediatamente.
+Presiona Enter solo cuando el AK820 canal 2 ya este en pairing mode... [INFO] Redescubriendo AK820 5.1-2 para evitar 'Device not available'.
+[OK] Redetectado AK820 5.1-2 con MAC DC:57:10:AF:6D:85.
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa5 (-91)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa7 (-89)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device C8:A6:EF:03:D5:59 RSSI: 0xffffffa2 (-94)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 RSSI: 0xffffffad (-83)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffffa7 (-89)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2E:66:03 RSSI: 0xffffffa2 (-94)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa7 (-89)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa7 (-89)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 RSSI: 0xffffffa8 (-88)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 RSSI: 0xffffffa2 (-94)
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 6C:3F:DB:36:EE:C1 6C-3F-DB-36-EE-C1
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice A0:D0:5B:52:30:F5 A0-D0-5B-52-30-F5[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice C5:6B:25:1A:79:86 C5-6B-25-1A-79-86[0m
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffffa6 (-90)
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 80:3E:4F:25:13:BD net
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa6 (-90)
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 55:EE:16:60:9B:8F 55-EE-16-60-9B-8F
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffffa6 (-90)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa4 (-92)
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 23:B4:44:32:F9:0A 23-B4-44-32-F9-0A
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 08:EF:3B:54:3B:F7 LG CJ87  (F7)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 64:07:F6:5D:2A:91 RSSI: 0xffffffb0 (-80)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc0 (-64)
+[0;94m[DA V2 X]> [0mpair DC:57:10:AF:6D:85
+Attempting to pair with DC:57:10:AF:6D:85
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 Connected: yes
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 77:2F:8E:2C:60:0B 77-2F-8E-2C-60-0B[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device B2:22:7A:07:9D:EE B2-22-7A-07-9D-EE
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 4C:57:39:80:84:73 4C-57-39-80-84-73[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 70:86:CE:B7:AD:BD net
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 04:CB:01:18:F7:17 [AV] Q-Series Soundbar[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 4A:68:AA:E5:B8:A1 4A-68-AA-E5-B8-A1
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 78:E9:01:73:C6:59 78-E9-01-73-C6-59[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 4C:A9:19:0B:89:58 TY
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 08:97:A7:6A:14:B9 08-97-A7-6A-14-B9[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 75:A1:42:59:A7:4C 75-A1-42-59-A7-4C
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice C8:A6:EF:10:A5:29 C8-A6-EF-10-A5-29[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 84:C0:EF:DF:B5:AD [TV] Samsung 7 Series (55)[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 64:E7:D8:6D:DB:85 64-E7-D8-6D-DB-85[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 04:CB:01:4E:0C:C1 85" QLED[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 24:FC:E5:89:38:03 24-FC-E5-89-38-03[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 7D:44:47:36:6E:F1 7D-44-47-36-6E-F1
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device A8:80:55:58:FA:FA TY
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice C8:A6:EF:43:63:95 43" Crystal UHD[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device CC:D2:81:62:E6:02 CC-D2-81-62-E6-02
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 48:C4:37:8B:C9:55 48-C4-37-8B-C9-55
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 30:36:62:68:88:32 30-36-62-68-88-32[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice F0:70:4F:4E:30:A5 F0-70-4F-4E-30-A5[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 52:81:40:69:86:4F 52-81-40-69-86-4F
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 69:76:44:27:7E:73 LAPTOP-M6BAEMBA
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 1E:CE:68:52:C0:9E 1E-CE-68-52-C0-9E[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 42:29:5A:B9:7F:51 42-29-5A-B9-7F-51
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 44:5C:E9:1B:8D:FB 44-5C-E9-1B-8D-FB[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 54:44:A3:E1:89:BF 54-44-A3-E1-89-BF[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device E8:22:81:9C:1B:5D midea
+[K[[0;91mDEL[0m] Device 80:8A:BD:1C:17:61 Samsung Q60BA 55 TV
+[K[[0;91mDEL[0m] [1;30mDevice C8:A6:EF:03:D5:59 tvliving[0m
+[K[[0;91mDEL[0m] Device 08:E9:F6:2E:66:03 Android TV
+[K[[0;91mDEL[0m] Device 38:68:A4:06:A0:63 [TV] Samsung 8 Series (75)
+[K[[0;91mDEL[0m] [1;30mDevice F8:4E:58:82:EF:9A Samsung CU8000 50 benja[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 08:E9:F6:2D:4A:BD DECO ENTEL
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device BC:5C:17:5F:42:E3 SmartTV 4K FFM
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice 64:07:F6:5D:2A:91 64-07-F6-5D-2A-91[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 78:BD:BC:E0:20:A9 [TV] Samsung
+[0;94m[DA V2 X]> [0m[K[[0;93mSIGNAL[0m] LE.Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[0;94m[DA V2 X]> [0m[K[[0;93mSIGNAL[0m] Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 Connected: no
+[0;94m[DA V2 X]> [0m[KFailed to pair: org.bluez.Error.AuthenticationCanceled
+trust DC:57:10:AF:6D:85
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 Trusted: yes
+[0;94m[DA V2 X]> [0m[KChanging DC:57:10:AF:6D:85 trust succeeded
+[K[[0;92mNEW[0m] Device 38:68:A4:06:A0:63 [TV] Samsung 8 Series (75)
+[K[[0;92mNEW[0m] Device 08:E9:F6:2D:4A:BD DECO ENTEL
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device 78:BD:BC:E0:20:A9 [TV] Samsung
+connect DC:57:10:AF:6D:85
+Attempting to connect to DC:57:10:AF:6D:85
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 RSSI: 0xffffffad (-83)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 Modalias: bluetooth:v04E8p8080d0000
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 UUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 UUIDs: 0000110b-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 UUIDs: 0000110c-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 UUIDs: 0000110e-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 UUIDs: 00001112-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 UUIDs: 0000111f-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 UUIDs: 00001200-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 ManufacturerData.Key: 0xff19 (65305)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 ManufacturerData.Value:
+[0;94m[DA V2 X]> [0m[K  00 75 00 09 01 00 00 00 06 01 00 00 00 00 00 00  .u..............
+[0;94m[DA V2 X]> [0m[K  00 00 00 00 00 00 00 00                          ........        
+[K[[0;92mNEW[0m] Device BC:5C:17:5F:42:E3 SmartTV 4K FFM
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa8 (-88)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110c-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110e-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 00001200-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 00000000-0000-0000-0000-000000000000
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device 08:E9:F6:2E:66:03 Android TV
+[K[[0;92mNEW[0m] Device F8:4E:58:82:EF:9A Samsung CU8000 50 benja
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] [1;30mDevice C8:A6:EF:43:63:95 43" Crystal UHD[0m
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 Connected: yes
+[0;94m[DA V2 X]> [0m[KConnection successful
+[0;94m[DA V2 X]> [0m[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 RSSI: 0xffffffa7 (-89)
+[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffffa7 (-89)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 RSSI: 0xffffffa5 (-91)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa6 (-90)
+[0;94m[AK820 5.1-2]> [0m[KRequest authorization
+[ADVERTENCIA] Solicitud de autorizacion detectada. Respondiendo: yes
+[0;94m[AK820 5.1-2]> [0m[1;39m[1;39m[agent] Accept pairing (yes/no): [0m[0myes
+[ADVERTENCIA] Solicitud de autorizacion detectada. Respondiendo: yes
+[0;94m[AK820 5.1-2]> [0myes
+[1;39mInvalid command in menu main: yes[0m
+[1;39m
+Use "help" for a list of available commands in a menu.
+Use "menu <submenu>" if you want to enter any submenu.
+Use "back" if you want to return to menu main.[0m
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc3 (-61)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 Bonded: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 WakeAllowed: yes
+[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa6 (-90)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A Modalias: bluetooth:v04E8p8080d0001
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A UUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A UUIDs: 0000110b-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A UUIDs: 0000110c-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A UUIDs: 0000110e-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A UUIDs: 00001112-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A UUIDs: 0000111f-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A UUIDs: 00001200-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A UUIDs: 00000000-0000-0000-0000-000000000000
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A ManufacturerData.Key: 0x0075 (117)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A ManufacturerData.Value:
+[0;94m[AK820 5.1-2]> [0m[K  00 09 01 00 00 00 06 01 00 00 00 00 00 00 00 00  ................
+[0;94m[AK820 5.1-2]> [0m[K  00 00 00 00 00 00 00 00 00 00 00 00              ............    
+[K[[0;93mCHG[0m] Device 08:E9:F6:2E:66:03 RSSI: 0xffffffa2 (-94)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffff9f (-97)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 RSSI: 0xffffffa9 (-87)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa1 (-95)
+[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffff9e (-98)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc1 (-63)
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa4 (-92)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 38:68:A4:06:A0:63 RSSI: 0xffffffaa (-86)
+info DC:57:10:AF:6D:85
+Device DC:57:10:AF:6D:85 (random)
+	Name: AK820 5.1-2
+	Alias: AK820 5.1-2
+	Appearance: 0x03c1 (961)
+	Icon: input-keyboard
+	Paired: no
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	WakeAllowed: yes
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Human Interface Device    (00001812-0000-1000-8000-00805f9b34fb)
+	RSSI: 0xffffffcd (-51)
+	AdvertisingFlags:
+  05                                               .               
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2E:66:03 RSSI: 0xffffffa2 (-94)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc1 (-63)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 ServicesResolved: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 Paired: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;91mDEL[0m] [1;30mDevice C8:A6:EF:43:63:95 43" Crystal UHD[0m
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffaa (-86)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa2 (-94)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffffa1 (-95)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:10:AF:6D:85 ServicesResolved: no
+[ADVERTENCIA] No aparecio prompt util con DisplayYesNo o el pairing fue cancelado.
+[ADVERTENCIA] Se puede reintentar una vez con agente KeyboardDisplay, que suele funcionar mejor con teclados BLE.
+[ADVERTENCIA] El script te pedira activar el modo pairing justo antes del segundo intento.
+¿Reintentar ahora con agente KeyboardDisplay? [s/N]: 
+[1m== Discovery antes del pairing ==[0m
+[ADVERTENCIA] El adaptador sigue en Discovering: yes despues de pedir scan off.
+[ADVERTENCIA] Esto normalmente viene de KDE/Bluedevil, la app de Bluetooth abierta, o otra terminal bluetoothctl.
+[ADVERTENCIA] Cierra Preferencias Bluetooth/Bluedevil si esta abierto antes de continuar.
+¿Quieres continuar de todos modos? [s/N]: 
+[1m== Emparejamiento ==[0m
+Instrucciones durante el pairing:
+- Si aparece una solicitud yes/no, el asistente la mostrara y enviara "yes".
+- Si aparece un PIN/passkey, escribe ese codigo en el teclado AK820 y presiona Enter en el AK820.
+- El modo pairing del AK820 dura poco. El asistente te avisara exactamente cuando activarlo.
+[INFO] Ejecutando secuencia con agente KeyboardDisplay: agent, default-agent, pairable on, pair, trust, connect, info.
+Waiting to connect to bluetoothd...[19P[0;94m[bluetoothctl]> [0m[0;94m[DA V2 X]> [0m[K[K[[0;92mNEW[0m] Media /org/bluez/hci0 
+[0;94m[DA V2 X]> [0m[K	SupportedUUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K	SupportedUUIDs: 0000110b-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[KAgent registered
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Controller BC:09:1B:FD:B8:0C Pairable: yes
+[0;94m[DA V2 X]> [0m[Khci0 new_settings: powered bondable ssp br/edr le secure-conn wide-band-speech cis-central cis-peripheral ll-privacy 
+[0;94m[DA V2 X]> [0magent KeyboardDisplay
+Agent is already registered
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffac (-84)
+default-agent
+[0;94m[DA V2 X]> [0m[KDefault agent request successful
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device 80:8A:BD:1C:17:61 Samsung Q60BA 55 TV
+pairable on
+[0;94m[DA V2 X]> [0m[KChanging pairable on succeeded
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+
+[1m== Ventana de pairing del AK820 ==[0m
+Activa el modo emparejamiento AHORA, justo antes del intento con agente KeyboardDisplay:
+
+1. Selecciona canal Bluetooth 2 en el AK820.
+2. Mantén Fn + W hasta que el indicador del canal 2 parpadee rapido.
+3. Cuando ya este parpadeando rapido, presiona Enter aqui.
+
+Despues de Enter, el asistente hara un redescubrimiento corto, apagara discovery y enviara "pair" inmediatamente.
+Presiona Enter solo cuando el AK820 canal 2 ya este en pairing mode... [INFO] Redescubriendo AK820 5.1-2 para evitar 'Device not available'.
+[OK] Redetectado AK820 5.1-2 con MAC DC:57:14:AF:6D:85.
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa9 (-87)
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device 6C:3F:DB:36:EE:C1 6C-3F-DB-36-EE-C1
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc1 (-63)
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device B2:22:7A:07:9D:EE B2-22-7A-07-9D-EE
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device DC:57:14:AF:6D:85 AK820 5.1-2
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] [1;30mDevice C8:A6:EF:43:63:95 43" Crystal UHD[0m
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device B2:22:7A:07:9D:EE RSSI: 0xffffffb4 (-76)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 RSSI: 0xffffffd5 (-43)
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] [1;30mDevice C3:1B:E1:22:CF:84 C3-1B-E1-22-CF-84[0m
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device 80:3E:4F:25:13:BD net
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 RSSI: 0xffffffcb (-53)
+[0;94m[DA V2 X]> [0mpair DC:57:14:AF:6D:85
+Attempting to pair with DC:57:14:AF:6D:85
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Connected: yes
+[K[[0;91mDEL[0m] Device 08:E9:F6:2E:66:03 Android TV
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device C8:A6:EF:03:D5:59 tvliving
+[K[[0;91mDEL[0m] Device 08:E9:F6:2D:4A:BD DECO ENTEL
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device F8:4E:58:82:EF:9A Samsung CU8000 50 benja
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 08:27:A8:86:60:87 [LG] webOS TV QNED70ASA
+[K[[0;91mDEL[0m] Device 80:8A:BD:1C:17:61 Samsung Q60BA 55 TV
+[K[[0;91mDEL[0m] Device BC:5C:17:5F:42:E3 SmartTV 4K FFM
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 6C:3F:DB:36:EE:C1 6C-3F-DB-36-EE-C1
+[K[[0;91mDEL[0m] Device 78:BD:BC:E0:20:A9 [TV] Samsung
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice C8:A6:EF:43:63:95 43" Crystal UHD[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device B2:22:7A:07:9D:EE B2-22-7A-07-9D-EE
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice C3:1B:E1:22:CF:84 C3-1B-E1-22-CF-84[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 80:3E:4F:25:13:BD net
+[0;94m[DA V2 X]> [0m[K[[0;93mSIGNAL[0m] LE.Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[0;94m[DA V2 X]> [0m[K[[0;93mSIGNAL[0m] Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Connected: no
+[0;94m[DA V2 X]> [0m[KFailed to pair: org.bluez.Error.AuthenticationCanceled
+trust DC:57:14:AF:6D:85
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Trusted: yes
+[0;94m[DA V2 X]> [0m[KChanging DC:57:14:AF:6D:85 trust succeeded
+[K[[0;92mNEW[0m] Device 78:BD:BC:E0:20:A9 [TV] Samsung
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device F8:4E:58:82:EF:9A Samsung CU8000 50 benja
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device BC:5C:17:5F:42:E3 SmartTV 4K FFM
+[0;94m[DA V2 X]> [0mconnect DC:57:14:AF:6D:85
+Attempting to connect to DC:57:14:AF:6D:85
+[K[[0;92mNEW[0m] Device 08:E9:F6:2D:4A:BD DECO ENTEL
+[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Connected: yes
+[0;94m[DA V2 X]> [0m[KConnection successful
+[0;94m[DA V2 X]> [0m[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa9 (-87)
+[0;94m[AK820 5.1-2]> [0m[KRequest authorization
+[ADVERTENCIA] Solicitud de autorizacion detectada. Respondiendo: yes
+[0;94m[AK820 5.1-2]> [0m[1;39m[1;39m[agent] Accept pairing (yes/no): [0m[0myes
+[ADVERTENCIA] Solicitud de autorizacion detectada. Respondiendo: yes
+[0;94m[AK820 5.1-2]> [0myes
+[1;39mInvalid command in menu main: yes[0m
+[1;39m
+Use "help" for a list of available commands in a menu.
+Use "menu <submenu>" if you want to enter any submenu.
+Use "back" if you want to return to menu main.[0m
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Bonded: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 WakeAllowed: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;92mNEW[0m] Device 08:E9:F6:2E:66:03 Android TV
+[K[[0;93mCHG[0m] Device 08:E9:F6:2E:66:03 RSSI: 0xffffffa2 (-94)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa1 (-95)
+[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa5 (-91)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa8 (-88)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110c-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110e-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 00001200-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 00000000-0000-0000-0000-000000000000
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffab (-85)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2E:66:03 RSSI: 0xffffffa2 (-94)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffffa0 (-96)
+info DC:57:14:AF:6D:85
+Device DC:57:14:AF:6D:85 (random)
+	Name: AK820 5.1-2
+	Alias: AK820 5.1-2
+	Appearance: 0x03c1 (961)
+	Icon: input-keyboard
+	Paired: no
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	WakeAllowed: yes
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Human Interface Device    (00001812-0000-1000-8000-00805f9b34fb)
+	RSSI: 0xffffffcb (-53)
+	AdvertisingFlags:
+  05                                               .               
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;92mNEW[0m] Device 80:8A:BD:1C:17:61 Samsung Q60BA 55 TV
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 ServicesResolved: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Paired: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc1 (-63)
+
+[1m== Limpieza opcional limitada ==[0m
+No se borraran configuraciones globales de Bluetooth.
+La unica limpieza ofrecida es quitar el registro local de la MAC detectada del AK820:
+  DC:57:14:AF:6D:85
+
+Advertencia:
+- Reiniciar bluetooth.service desconectaria temporalmente tu mouse Bluetooth.
+- Este asistente no reinicia bluetooth.service automaticamente.
+¿Quieres quitar solo esta MAC con 'bluetoothctl remove DC:57:14:AF:6D:85' para reintentar luego? [s/N]: [[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa5 (-91)
+[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc1 (-63)
+[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc3 (-61)
+[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 ServicesResolved: no
+[[0;93mSIGNAL[0m] LE.Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[[0;93mSIGNAL[0m] Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Connected: no
+Device has been removed
+[INFO] Registro de DC:57:14:AF:6D:85 eliminado si existia.
+
+[1m== Diagnostico tecnico guardado ==[0m
+
+--- systemctl status bluetooth.service ---
+$ systemctl --no-pager --plain status bluetooth.service
+● bluetooth.service - Bluetooth service
+     Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-07-09 14:56:37 -04; 36min ago
+ Invocation: 65a24aa186fa44d4b537b9301306111c
+       Docs: man:bluetoothd(8)
+   Main PID: 6619 (bluetoothd)
+     Status: "Running"
+      Tasks: 1 (limit: 34502)
+     Memory: 1.8M (peak: 2.8M)
+        CPU: 9.690s
+     CGroup: /system.slice/bluetooth.service
+             └─6619 /usr/libexec/bluetooth/bluetoothd
+
+jul 09 14:56:37 ubuntu-laptop bluetoothd[6619]: Endpoint registered: sender=:1.67 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+jul 09 14:56:37 ubuntu-laptop bluetoothd[6619]: Endpoint registered: sender=:1.67 path=/MediaEndpoint/A2DPSource/faststream
+jul 09 14:56:37 ubuntu-laptop bluetoothd[6619]: Endpoint registered: sender=:1.67 path=/MediaEndpoint/A2DPSource/faststream_duplex
+jul 09 14:56:37 ubuntu-laptop bluetoothd[6619]: Endpoint registered: sender=:1.67 path=/MediaEndpoint/A2DPSink/opus_05
+jul 09 14:56:37 ubuntu-laptop bluetoothd[6619]: Endpoint registered: sender=:1.67 path=/MediaEndpoint/A2DPSource/opus_05
+jul 09 14:56:37 ubuntu-laptop bluetoothd[6619]: Endpoint registered: sender=:1.67 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+jul 09 14:56:37 ubuntu-laptop bluetoothd[6619]: Endpoint registered: sender=:1.67 path=/MediaEndpoint/A2DPSource/opus_05_duplex
+jul 09 15:10:21 ubuntu-laptop bluetoothd[6619]: No matching connection for device
+jul 09 15:17:29 ubuntu-laptop bluetoothd[6619]: No matching connection for device
+jul 09 15:20:40 ubuntu-laptop bluetoothd[6619]: No matching connection for device
+--- fin: systemctl status bluetooth.service ---
+
+--- rfkill list bluetooth ---
+$ rfkill list bluetooth
+2: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+--- fin: rfkill list bluetooth ---
+
+--- bluetoothctl show ---
+$ bluetoothctl show
+Controller BC:09:1B:FD:B8:0C (public)
+	Manufacturer: 0x0002 (2)
+	Version: 0x0d (13)
+	Name: ubuntu-laptop
+	Alias: ubuntu-laptop
+	Class: 0x007c010c (8126732)
+	Powered: yes
+	PowerState: on
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+	Pairable: no
+	UUID: Message Notification Se.. (00001133-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX Object Push          (00001105-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (03b80e5a-ede8-4b33-a751-6ce34ec4c700)
+	UUID: Message Access Server     (00001132-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (00005005-0000-1000-8000-0002ee000001)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+	UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: Phonebook Access Client   (0000112e-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree Audio Gateway   (0000111f-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX File Transfer        (00001106-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	Modalias: usb:v1D6Bp0246d0555
+	Discovering: yes
+	Roles: central
+	Roles: peripheral
+Advertising Features:
+	ActiveInstances: 0x00 (0)
+	SupportedInstances: 0x0c (12)
+	SupportedIncludes: tx-power
+	SupportedIncludes: appearance
+	SupportedIncludes: local-name
+	SupportedSecondaryChannels: 1M
+	SupportedSecondaryChannels: 2M
+	SupportedSecondaryChannels: Coded
+	SupportedCapabilities.MinTxPower: 0xffffffde (-34)
+	SupportedCapabilities.MaxTxPower: 0x000a (10)
+	SupportedCapabilities.MaxAdvLen: 0xfb (251)
+	SupportedCapabilities.MaxScnRspLen: 0xfb (251)
+	SupportedFeatures: CanSetTxPower
+	SupportedFeatures: HardwareOffload
+--- fin: bluetoothctl show ---
+
+--- bluetoothctl devices ---
+$ bluetoothctl devices
+Device 08:E9:F6:2E:66:03 Android TV
+Device 80:8A:BD:1C:17:61 Samsung Q60BA 55 TV
+Device 08:E9:F6:2D:4A:BD DECO ENTEL
+Device BC:5C:17:5F:42:E3 SmartTV 4K FFM
+Device F8:4E:58:82:EF:9A Samsung CU8000 50 benja
+Device 78:BD:BC:E0:20:A9 [TV] Samsung
+Device E4:11:1C:2D:E7:B3 DA V2 X
+--- fin: bluetoothctl devices ---
+
+--- bluetoothctl info DC:57:14:AF:6D:85 ---
+$ bluetoothctl info DC:57:14:AF:6D:85
+Device DC:57:14:AF:6D:85 not available
+DeviceSet DC:57:14:AF:6D:85 not available
+--- fin: bluetoothctl info DC:57:14:AF:6D:85 ---
+
+--- salida bluetoothctl durante pairing ---
+Waiting to connect to bluetoothd...[19P[0;94m[bluetoothctl]> [0m[0;94m[DA V2 X]> [0m[K[K[[0;92mNEW[0m] Media /org/bluez/hci0 
+[0;94m[DA V2 X]> [0m[K	SupportedUUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[K	SupportedUUIDs: 0000110b-0000-1000-8000-00805f9b34fb
+[0;94m[DA V2 X]> [0m[KAgent registered
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Controller BC:09:1B:FD:B8:0C Pairable: yes
+[0;94m[DA V2 X]> [0m[Khci0 new_settings: powered bondable ssp br/edr le secure-conn wide-band-speech cis-central cis-peripheral ll-privacy 
+[0;94m[DA V2 X]> [0magent KeyboardDisplay
+Agent is already registered
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffac (-84)
+default-agent
+[0;94m[DA V2 X]> [0m[KDefault agent request successful
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device 80:8A:BD:1C:17:61 Samsung Q60BA 55 TV
+pairable on
+[0;94m[DA V2 X]> [0m[KChanging pairable on succeeded
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa9 (-87)
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device 6C:3F:DB:36:EE:C1 6C-3F-DB-36-EE-C1
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc1 (-63)
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device B2:22:7A:07:9D:EE B2-22-7A-07-9D-EE
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device DC:57:14:AF:6D:85 AK820 5.1-2
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] [1;30mDevice C8:A6:EF:43:63:95 43" Crystal UHD[0m
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device B2:22:7A:07:9D:EE RSSI: 0xffffffb4 (-76)
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 RSSI: 0xffffffd5 (-43)
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] [1;30mDevice C3:1B:E1:22:CF:84 C3-1B-E1-22-CF-84[0m
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device 80:3E:4F:25:13:BD net
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 RSSI: 0xffffffcb (-53)
+[0;94m[DA V2 X]> [0mpair DC:57:14:AF:6D:85
+Attempting to pair with DC:57:14:AF:6D:85
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Connected: yes
+[K[[0;91mDEL[0m] Device 08:E9:F6:2E:66:03 Android TV
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device C8:A6:EF:03:D5:59 tvliving
+[K[[0;91mDEL[0m] Device 08:E9:F6:2D:4A:BD DECO ENTEL
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device F8:4E:58:82:EF:9A Samsung CU8000 50 benja
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 08:27:A8:86:60:87 [LG] webOS TV QNED70ASA
+[K[[0;91mDEL[0m] Device 80:8A:BD:1C:17:61 Samsung Q60BA 55 TV
+[K[[0;91mDEL[0m] Device BC:5C:17:5F:42:E3 SmartTV 4K FFM
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 6C:3F:DB:36:EE:C1 6C-3F-DB-36-EE-C1
+[K[[0;91mDEL[0m] Device 78:BD:BC:E0:20:A9 [TV] Samsung
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice C8:A6:EF:43:63:95 43" Crystal UHD[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device B2:22:7A:07:9D:EE B2-22-7A-07-9D-EE
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] [1;30mDevice C3:1B:E1:22:CF:84 C3-1B-E1-22-CF-84[0m
+[0;94m[DA V2 X]> [0m[K[[0;91mDEL[0m] Device 80:3E:4F:25:13:BD net
+[0;94m[DA V2 X]> [0m[K[[0;93mSIGNAL[0m] LE.Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[0;94m[DA V2 X]> [0m[K[[0;93mSIGNAL[0m] Disconnected - org.bluez.Reason.Local, Connection terminated by local host
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Connected: no
+[0;94m[DA V2 X]> [0m[KFailed to pair: org.bluez.Error.AuthenticationCanceled
+trust DC:57:14:AF:6D:85
+[0;94m[DA V2 X]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Trusted: yes
+[0;94m[DA V2 X]> [0m[KChanging DC:57:14:AF:6D:85 trust succeeded
+[K[[0;92mNEW[0m] Device 78:BD:BC:E0:20:A9 [TV] Samsung
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device F8:4E:58:82:EF:9A Samsung CU8000 50 benja
+[0;94m[DA V2 X]> [0m[K[[0;92mNEW[0m] Device BC:5C:17:5F:42:E3 SmartTV 4K FFM
+[0;94m[DA V2 X]> [0mconnect DC:57:14:AF:6D:85
+Attempting to connect to DC:57:14:AF:6D:85
+[K[[0;92mNEW[0m] Device 08:E9:F6:2D:4A:BD DECO ENTEL
+[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Connected: yes
+[0;94m[DA V2 X]> [0m[KConnection successful
+[0;94m[DA V2 X]> [0m[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa9 (-87)
+[0;94m[AK820 5.1-2]> [0m[KRequest authorization
+[0;94m[AK820 5.1-2]> [0m[1;39m[1;39m[agent] Accept pairing (yes/no): [0m[0myes
+[0;94m[AK820 5.1-2]> [0myes
+[1;39mInvalid command in menu main: yes[0m
+[1;39m
+Use "help" for a list of available commands in a menu.
+Use "menu <submenu>" if you want to enter any submenu.
+Use "back" if you want to return to menu main.[0m
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Bonded: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 WakeAllowed: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;92mNEW[0m] Device 08:E9:F6:2E:66:03 Android TV
+[K[[0;93mCHG[0m] Device 08:E9:F6:2E:66:03 RSSI: 0xffffffa2 (-94)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa1 (-95)
+[K[[0;93mCHG[0m] Device F8:4E:58:82:EF:9A RSSI: 0xffffffa5 (-91)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffa8 (-88)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110a-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110c-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 0000110e-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 00001200-0000-1000-8000-00805f9b34fb
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 UUIDs: 00000000-0000-0000-0000-000000000000
+[K[[0;93mCHG[0m] Device BC:5C:17:5F:42:E3 RSSI: 0xffffffab (-85)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2E:66:03 RSSI: 0xffffffa2 (-94)
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 08:E9:F6:2D:4A:BD RSSI: 0xffffffa0 (-96)
+info DC:57:14:AF:6D:85
+Device DC:57:14:AF:6D:85 (random)
+	Name: AK820 5.1-2
+	Alias: AK820 5.1-2
+	Appearance: 0x03c1 (961)
+	Icon: input-keyboard
+	Paired: no
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	WakeAllowed: yes
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Human Interface Device    (00001812-0000-1000-8000-00805f9b34fb)
+	RSSI: 0xffffffcb (-53)
+	AdvertisingFlags:
+  05                                               .               
+[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc2 (-62)
+[K[[0;92mNEW[0m] Device 80:8A:BD:1C:17:61 Samsung Q60BA 55 TV
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 ServicesResolved: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device DC:57:14:AF:6D:85 Paired: yes
+[0;94m[AK820 5.1-2]> [0m[K[[0;93mCHG[0m] Device 78:BD:BC:E0:20:A9 RSSI: 0xffffffc1 (-63)
+
+--- fin: salida bluetoothctl durante pairing ---
+
+--- info final capturado ---
+Device DC:57:14:AF:6D:85 (random)
+	Name: AK820 5.1-2
+	Alias: AK820 5.1-2
+	Appearance: 0x03c1 (961)
+	Icon: input-keyboard
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	WakeAllowed: yes
+	LegacyPairing: no
+	CablePairing: no
+	UUID: Human Interface Device    (00001812-0000-1000-8000-00805f9b34fb)
+	RSSI: 0xffffffcb (-53)
+	AdvertisingFlags:
+  05                                               .               
+--- fin: info final capturado ---
+
+--- causa inferida ---
+BlueZ pidio autorizacion de servicio para el AK820, pero el dispositivo se desconecto o desaparecio antes de quedar autorizado. En versiones anteriores del script esa solicitud no se respondia; vuelve a intentar con esta version corregida.
+--- fin: causa inferida ---
+
+--- journalctl bluetooth.service desde 2026-07-09 15:26:45 ---
+-- No entries --
+--- fin journalctl bluetooth.service ---
+
+--- resumen diagnostico estructurado ---
+target_name=AK820 5.1-2
+expected_mac_hint=DC:57:10:AF:6D:85
+known_other_channel_mac=DC:57:14:AF:6D:85
+detected_name=AK820 5.1-2
+detected_mac=DC:57:14:AF:6D:85
+pair_agent_used=KeyboardDisplay
+discovery_was_active_before_scan=yes
+fail_cause=BlueZ pidio autorizacion de servicio para el AK820, pero el dispositivo se desconecto o desaparecio antes de quedar autorizado. En versiones anteriores del script esa solicitud no se respondia; vuelve a intentar con esta version corregida.
+--- fin resumen diagnostico estructurado ---
+[INFO] Log completo guardado en: /home/example-user/ak820-bt-logs/ak820-bt-20260709-152645.log
+
+[1m== Resumen final ==[0m
+Dispositivo detectado: AK820 5.1-2
+MAC usada: DC:57:14:AF:6D:85
+Paired: no
+Trusted: no
+Connected: no
+Agente usado: KeyboardDisplay
+Log: /home/example-user/ak820-bt-logs/ak820-bt-20260709-152645.log
+Posible causa si fallo: BlueZ pidio autorizacion de servicio para el AK820, pero el dispositivo se desconecto o desaparecio antes de quedar autorizado. En versiones anteriores del script esa solicitud no se respondia; vuelve a intentar con esta version corregida.

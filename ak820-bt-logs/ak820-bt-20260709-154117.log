@@ -1,0 +1,101 @@
+
+[1m== Log de diagnostico ==[0m
+Archivo de log: /home/example-user/ak820-bt-logs/ak820-bt-20260709-154117.log
+Inicio de corrida: 2026-07-09 15:41:17
+Usuario: example-user
+Host: ubuntu-laptop
+Kernel: Linux ubuntu-laptop 7.0.0-27-generic #27-Ubuntu SMP PREEMPT_DYNAMIC Thu Jun 18 19:13:49 UTC 2026 x86_64 GNU/Linux
+
+[1m== Comprobaciones iniciales ==[0m
+
+[1m== Servicio bluetoothd ==[0m
+[OK] bluetooth.service esta activo.
+● bluetooth.service - Bluetooth service
+     Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-07-09 14:56:37 -04; 44min ago
+ Invocation: 65a24aa186fa44d4b537b9301306111c
+       Docs: man:bluetoothd(8)
+   Main PID: 6619 (bluetoothd)
+     Status: "Running"
+      Tasks: 1 (limit: 34502)
+
+[1m== Adaptador y rfkill ==[0m
+2: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+[OK] Bluetooth no aparece bloqueado por rfkill.
+Controller BC:09:1B:FD:B8:0C (public)
+	Manufacturer: 0x0002 (2)
+	Version: 0x0d (13)
+	Name: ubuntu-laptop
+	Alias: ubuntu-laptop
+	Class: 0x007c010c (8126732)
+	Powered: yes
+	PowerState: on
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+	Pairable: no
+	UUID: Message Notification Se.. (00001133-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX Object Push          (00001105-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (03b80e5a-ede8-4b33-a751-6ce34ec4c700)
+	UUID: Message Access Server     (00001132-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: Vendor specific           (00005005-0000-1000-8000-0002ee000001)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+	UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
+	UUID: Phonebook Access Client   (0000112e-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree Audio Gateway   (0000111f-0000-1000-8000-00805f9b34fb)
+	UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
+	UUID: OBEX File Transfer        (00001106-0000-1000-8000-00805f9b34fb)
+	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	Modalias: usb:v1D6Bp0246d0555
+	Discovering: yes
+	Roles: central
+	Roles: peripheral
+Advertising Features:
+	ActiveInstances: 0x00 (0)
+	SupportedInstances: 0x0c (12)
+	SupportedIncludes: tx-power
+	SupportedIncludes: appearance
+	SupportedIncludes: local-name
+	SupportedSecondaryChannels: 1M
+	SupportedSecondaryChannels: 2M
+	SupportedSecondaryChannels: Coded
+	SupportedCapabilities.MinTxPower: 0xffffffde (-34)
+	SupportedCapabilities.MaxTxPower: 0x000a (10)
+	SupportedCapabilities.MaxAdvLen: 0xfb (251)
+	SupportedCapabilities.MaxScnRspLen: 0xfb (251)
+	SupportedFeatures: CanSetTxPower
+	SupportedFeatures: HardwareOffload
+[OK] El controlador Bluetooth esta encendido.
+
+[1m== Registros AK820 ya conocidos por BlueZ ==[0m
+[INFO] No hay registros AK820 visibles en bluetoothctl devices.
+
+[1m== Prepara el teclado ==[0m
+Usa el canal 2 del AK820 para Kubuntu.
+
+1. Cambia el teclado al canal Bluetooth 2.
+2. Ponlo en modo emparejamiento del canal 2:
+   mantén Fn + W varios segundos, hasta que el indicador del canal 2 parpadee rapido.
+3. No uses el canal 1, porque esta asociado a Windows 11.
+4. No uses el canal 3, porque esta asociado a tu PC de trabajo.
+
+Notas:
+- El canal 2 observado antes fue: DC:57:10:AF:6D:85 con nombre "AK820 5.1-2".
+- La MAC DC:57:14:AF:6D:85 probablemente corresponde al canal 3.
+  No se usara salvo que aparezca explicitamente con nombre "AK820 5.1-2".
+
+[1m== Escaneo ==[0m
+¿Quieres iniciar el escaneo Bluetooth ahora? [s/N]: Segundos de escaneo [45]: [ADVERTENCIA] El adaptador ya estaba en discovery antes de iniciar. Puede ser KDE/Bluedevil u otra terminal bluetoothctl.
+[INFO] Iniciando discovery. Se consultara bluetoothctl devices y se filtrara AK820.
+[INFO] Apenas aparezca "AK820 5.1-2", se detendra el escaneo antes de emparejar.
+[AK820] [1;30mDevice DC:57:14:AF:6D:85 AK820 5.1-2[0m
+[INFO] Deteniendo discovery por seguridad antes del pairing.
+[OK] Detectado AK820 5.1-2 con MAC DC:57:14:AF:6D:85.
+[ADVERTENCIA] La MAC detectada coincide con la MAC sospechosa del canal 3.
+¿Confirmas que bluetoothctl la mostro como "AK820 5.1-2" y quieres continuar? [s/N]: 
