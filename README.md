@@ -145,13 +145,36 @@ General advice:
 4. Use the correct Bluetooth channel if the device supports multiple hosts.
 5. Do not pair or remove channels already bonded to other computers.
 
+On KDE Plasma, the installer temporarily pauses the Bluedevil KDED module
+during this attended step and restores it afterward. This prevents Plasma
+from retaining a competing discovery request. It also removes only cached
+records for the selected keyboard that are explicitly `Paired: no`, which
+cleans up an earlier canceled attempt without deleting a valid bond.
+
+The pairing command is allowed to finish completely before trust or connect
+is requested. A temporary BLE connection or resolved HID service is not
+treated as success; the installer requires BlueZ to report `Paired: yes`.
+
 For the Ajazz AK820 Pro, the tested channel procedure was:
 
 ```text
+Fn+Q -> AK820 5.1-1
+Fn+W -> AK820 5.1-2 (preferred/default)
+Fn+E -> AK820 5.1-3
+
 Select the intended Bluetooth channel.
-Hold the channel shortcut until the channel LED blinks fast.
+Hold the same channel shortcut until its LED blinks fast.
 Run the setup pairing flow.
 ```
+
+The installer recognizes all three advertised names and prefers channel 2
+(`Fn+W`).
+If another known channel is already paired or is the one detected during
+setup, it can adopt that identity instead. BLE addresses are learned during
+the live scan rather than treated as permanent channel identifiers. Only the
+selected channel is added to the managed reconnect list; managing all three
+would make the watchdog
+continually chase inactive keyboard slots.
 
 ## Manual Recovery
 
@@ -185,7 +208,7 @@ Devices in the managed list may be reconnected when paired but disconnected. Thi
 Example:
 
 ```text
-DC:57:10:AF:6D:85
+AA:BB:CC:DD:EE:FF
 ```
 
 ### Ignore list

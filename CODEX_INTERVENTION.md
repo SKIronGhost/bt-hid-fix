@@ -91,3 +91,41 @@ The investigation progressed from an unreliable device-specific pairing attempt 
 The remaining validation at the close of Codex's intervention was a final suspend/resume test of the installed architecture. This was intentionally kept separate from code-audit completion: source correctness and security had been reviewed, while full lifecycle behavior still required physical-device testing by the operator.
 
 This intervention demonstrates a disciplined use of AI for Linux systems engineering: collect evidence, separate transport state from subsystem state, test recovery criteria, introduce automation conservatively, commission an independent review, and iterate until both behavior and operational risk are understood.
+
+## Reproduced Clean-Pairing Recovery
+
+A later attended test reproduced a distinct first-pairing failure. BlueZ
+connected to the keyboard and resolved its complete GATT hierarchy, including
+the HID service, but continued to report `Paired: no` and `Bonded: no`. Manual
+`trust` and `connect` commands were issued while the original pairing request
+was still active, producing `org.bluez.Error.InProgress`; the request later
+ended with `org.bluez.Error.AuthenticationCanceled`.
+
+Live inspection also showed `Discovering: yes` immediately after an attempted
+`scan off`. KDE's Bluedevil KDED module retained a discovery request, so a new
+`bluetoothctl` process did not have sole control of the discovery lifecycle.
+The successful recovery was:
+
+1. Temporarily unload only the Bluedevil KDED module, leaving Plasma and other
+   Bluetooth devices running.
+2. Disconnect and remove the target's incomplete local record only after
+   confirming that it was not paired.
+3. Put the selected keyboard channel into fast-blinking pairing mode.
+4. Discover its current random BLE address during a live scan.
+5. Stop discovery before starting authentication.
+6. Run `pair` with a `DisplayOnly` agent and wait for the terminal result.
+7. Apply trust only after BlueZ emits `Pairing successful` and reports both
+   `Paired: yes` and `Bonded: yes`.
+8. Restore Bluedevil and verify the kernel input layer, not just BlueZ state.
+
+The validation succeeded at both layers. BlueZ reported paired, bonded,
+trusted, and connected; `/sys/bus/hid/devices` contained a matching
+`HID_UNIQ`; and `/proc/bus/input/devices` exposed the keyboard and its
+associated HID input collections. The operator then confirmed normal typing
+from the recovered keyboard.
+
+This result changed the installer in three ways: it now coordinates with
+Bluedevil during attended pairing, clears only provably incomplete local
+records, and never treats connection or service resolution as proof that
+pairing succeeded. It waits for authenticated bond state before issuing trust
+or connect operations and restores the desktop integration on every exit.

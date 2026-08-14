@@ -1,7 +1,9 @@
 #!/bin/bash
 # Manual rescue: force a clean reconnect of a Bluetooth HID device.
-# Usage: bt-hid-kick.sh [MAC]   (default: the configured keyboard)
-TARGET="${1:-DC:57:10:AF:6D:85}"
+# Usage: bt-hid-kick.sh [MAC] (default: first managed device)
+MANAGED_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/bt-hid-watchdog.managed"
+TARGET="${1:-$(awk '!/^[[:space:]]*(#|$)/ {print; exit}' "$MANAGED_FILE" 2>/dev/null)}"
+[ -n "$TARGET" ] || { echo "Usage: $0 MAC (no managed device configured)" >&2; exit 2; }
 bluetoothctl disconnect "$TARGET"
 sleep 2
 bluetoothctl connect "$TARGET"
