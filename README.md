@@ -45,6 +45,8 @@ The project provides:
 | `bt-hid-kick.sh` | Manual rescue script for forcing a clean reconnect of a Bluetooth HID device. |
 | `CLAUDE_INTERVENTION.md` | Case study of diagnosis, implementation, verification, and security hardening. |
 | `CODEX_INTERVENTION.md` | Independent audit notes and review process. |
+| `docs/upstream/KDE_BLUEDEVIL_PAIRING_REPORT.md` | Draft upstream report for KDE discovery/pairing coordination. |
+| `docs/upstream/AJAZZ_AK820_PRO_LINUX_FIRMWARE_REPORT.md` | Firmware and Linux interoperability request for Ajazz. |
 
 Depending on the final repository layout, additional logs or evidence files may be included under `docs/` or `logs/`.
 
