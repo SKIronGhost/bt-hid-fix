@@ -33,22 +33,31 @@ set -u
 # NOTE: the values below are ONE deployment's data (an Ajazz AK820 Pro).
 # If you publish or share this script, blank them and keep only the comments.
 #
-# MAC of your device. Leave empty to discover it by name during pairing.
-DEVICE_MAC="DC:57:10:AF:6D:85"
+# Leave empty for discovery. The AK820 may reuse or change random BLE
+# addresses across resets/channels, so a previously observed MAC is not a
+# reliable channel identifier.
+DEVICE_MAC=""
+
+# Known advertised channel names, in preference order.
+# Format: advertised name|shortcut. Channel 2 (Fn+W) is preferred.
+DEVICE_CHANNELS="AK820 5.1-2|Fn+W
+AK820 5.1-1|Fn+Q
+AK820 5.1-3|Fn+E"
 
 # Advertised Bluetooth name of your device (used to find it while scanning).
 DEVICE_NAME="AK820 5.1-2"
 
 # Optional: MACs that must NEVER be paired from this machine, for example
-# the same keyboard's other channels that are bonded to other computers.
+# channels that are bonded to other computers. Do not list a DEVICE_CHANNELS
+# entry here if this computer is allowed to use it.
 # Space-separated; leave empty if not needed.
-AVOID_MACS="DC:57:14:AF:6D:85"
+AVOID_MACS=""
 
 # Pairing instructions shown when the device is not paired yet.
 # Edit for your device's pairing procedure.
 PAIRING_HELP="    1. Put the device in Bluetooth pairing mode for THIS computer's
-       channel (example AK820: select channel with Fn+W, then HOLD Fn+W
-       until that channel's light blinks fast).
+       channel (AK820: Fn+Q = 5.1-1, Fn+W = 5.1-2 [preferred],
+       Fn+E = 5.1-3; HOLD the selected shortcut until its light blinks fast).
     2. IMPORTANT: close any Bluetooth settings window (KDE/GNOME) first —
        a GUI scanning at the same time breaks pairing."
 # ==========================================================================
@@ -70,6 +79,29 @@ hid_present() {
     grep -q "HID_UNIQ=$mac_lc" /sys/bus/hid/devices/*/uevent 2>/dev/null
 }
 
+# KDE's Bluedevil module may keep a discovery client open even after
+# `bluetoothctl scan off`.  Temporarily unloading only that KDED module keeps
+# Plasma running while giving the attended pairing flow sole ownership of
+# discovery.  Always restore it on exit if this script unloaded it.
+BLUDEVIL_PAUSED=0
+resume_bluedevil() {
+    if [ "$BLUDEVIL_PAUSED" -eq 1 ]; then
+        qdbus6 org.kde.kded6 /kded org.kde.kded6.loadModule bluedevil >/dev/null 2>&1 || true
+        BLUDEVIL_PAUSED=0
+    fi
+}
+pause_bluedevil() {
+    command -v qdbus6 >/dev/null 2>&1 || return 0
+    if qdbus6 org.kde.kded6 /kded org.kde.kded6.loadedModules 2>/dev/null | grep -qxF bluedevil; then
+        if qdbus6 org.kde.kded6 /kded org.kde.kded6.unloadModule bluedevil >/dev/null 2>&1; then
+            BLUDEVIL_PAUSED=1
+            trap resume_bluedevil EXIT
+            info "temporarily paused KDE Bluedevil during pairing"
+            sleep 1
+        fi
+    fi
+}
+
 [ "$(id -u)" -eq 0 ] && die "Run this as your normal user, not root/sudo. It will ask for sudo when needed."
 [ -n "$DEVICE_NAME" ] || [ -n "$DEVICE_MAC" ] || die "Edit the CONFIGURATION block: set DEVICE_NAME and/or DEVICE_MAC."
 
@@ -84,32 +116,88 @@ fi
 bluetoothctl power on >/dev/null 2>&1
 ok "adapter powered"
 
+# Prefer an already-paired Fn+W identity, then Q/E. Match by advertised name;
+# the address itself is learned dynamically from BlueZ.
+if [ -z "$DEVICE_MAC" ] && [ -n "$DEVICE_CHANNELS" ]; then
+    while IFS='|' read -r channel_name channel_key; do
+        [ -n "$channel_name" ] || continue
+        channel_mac=$(bluetoothctl devices Paired 2>/dev/null | awk -v n="$channel_name" 'index($0, " " n) == length($0) - length(n) {print $2; exit}')
+        if [ -n "$channel_mac" ]; then
+            DEVICE_MAC="$channel_mac"
+            DEVICE_NAME="$channel_name"
+            info "using paired AK820 channel $channel_key: $channel_name ($channel_mac)"
+            break
+        fi
+    done <<< "$DEVICE_CHANNELS"
+fi
+
 echo
 echo "== 2/5 Pairing =="
 if device_paired; then
     ok "device already paired ($DEVICE_MAC), skipping pairing"
 else
+    pause_bluedevil
+    # Clear cached, half-created AK820 records left by a canceled attempt.
+    # Never remove a record that already has a local authenticated bond.
+    while read -r _ stale_mac stale_name; do
+        [ -n "$stale_mac" ] || continue
+        known=0
+        if [ -n "$DEVICE_CHANNELS" ]; then
+            while IFS='|' read -r channel_name channel_key; do
+                [ "$stale_name" = "$channel_name" ] && known=1
+            done <<< "$DEVICE_CHANNELS"
+        elif [ -n "$DEVICE_MAC" ] && [ "${stale_mac^^}" = "${DEVICE_MAC^^}" ]; then
+            known=1
+        elif [ -n "$DEVICE_NAME" ] && [ "$stale_name" = "$DEVICE_NAME" ]; then
+            known=1
+        fi
+        if [ "$known" -eq 1 ] && ! bluetoothctl info "$stale_mac" 2>/dev/null | grep -q "Paired: yes"; then
+            bluetoothctl disconnect "$stale_mac" >/dev/null 2>&1 || true
+            bluetoothctl remove "$stale_mac" >/dev/null 2>&1 || true
+            info "removed incomplete local pairing state for $stale_name ($stale_mac)"
+        fi
+    done < <(bluetoothctl devices 2>/dev/null)
+
+    bluetoothctl scan off >/dev/null 2>&1 || true
     echo "  The device is not paired yet. Prepare it:"
     echo "$PAIRING_HELP"
     read -rp "  Press Enter when the device is in pairing mode... " _
 
-    if [ -n "$DEVICE_MAC" ]; then
+    if [ -n "$DEVICE_CHANNELS" ]; then
+        info "scanning 20s for a known AK820 channel (preferred: Fn+W)..."
+    elif [ -n "$DEVICE_MAC" ]; then
         info "scanning 20s for configured MAC $DEVICE_MAC..."
     else
         info "scanning 20s for '$DEVICE_NAME'..."
     fi
-    bluetoothctl --timeout 20 scan on >/dev/null 2>&1
+    SCAN_OUTPUT=$(bluetoothctl --timeout 20 scan on 2>&1)
+    # bluetoothctl prints cached devices before discovery begins. Only this
+    # live section proves that a channel advertised during the current scan.
+    SCAN_LIVE=$(awk '/Discovery started/{live=1} live' <<< "$SCAN_OUTPUT")
 
     # A configured MAC is declared intent and takes precedence: exact,
     # case-insensitive match. Only without a MAC do we discover by name —
     # never with an empty pattern, which would match every visible device.
-    if [ -n "$DEVICE_MAC" ]; then
+    if [ -n "$DEVICE_CHANNELS" ]; then
+        MATCHES=""
+        while IFS='|' read -r channel_name channel_key; do
+            [ -n "$channel_name" ] || continue
+            live_line=$(grep -iF " $channel_name" <<< "$SCAN_LIVE" | tail -n 1)
+            if [ -n "$live_line" ]; then
+                MATCHES=$(awk '{for (i=1; i<=NF; i++) if ($i == "Device") {print $(i+1); exit}}' <<< "$live_line")
+                DEVICE_NAME="$channel_name"
+                break
+            fi
+        done <<< "$DEVICE_CHANNELS"
+    elif [ -n "$DEVICE_MAC" ]; then
         MATCHES=$(bluetoothctl devices | awk -v m="$DEVICE_MAC" 'toupper($2) == toupper(m) {print $2}')
     else
         MATCHES=$(bluetoothctl devices | grep -F "$DEVICE_NAME" | awk '{print $2}')
     fi
     if [ -z "$MATCHES" ]; then
-        die "The device did not appear in the scan. Re-enter pairing mode and run the script again."
+        warn "No known AK820 channel advertised during the live scan."
+        warn "Cached BlueZ entries are ignored; hold Fn+Q, Fn+W, or Fn+E until its LED blinks fast."
+        die "The selected channel is not in pairing mode; no pairing was attempted."
     fi
     if [ "$(wc -l <<<"$MATCHES")" -gt 1 ]; then
         warn "Multiple devices matched '$DEVICE_NAME':"
@@ -132,21 +220,20 @@ else
     DEVICE_MAC="$FOUND"   # adopt BlueZ's canonical (uppercase) form
     ok "target device: $FOUND_NAME ($DEVICE_MAC)"
 
-    # Known limitation: the authorization "yes" is sent on a timer, not on
-    # the prompt event. Harmless if early (prints "Invalid command"), and
-    # the device_paired check below catches any failure loudly.
-    info "pairing (keep the device in pairing mode until this finishes)"
-    {
-        printf 'agent KeyboardDisplay\n'; sleep 1
-        printf 'default-agent\n';         sleep 1
-        printf 'pairable on\n';           sleep 1
-        printf 'pair %s\n' "$DEVICE_MAC"; sleep 10
-        printf 'yes\n';                   sleep 4
-        printf 'trust %s\n' "$DEVICE_MAC"; sleep 2
-        printf 'connect %s\n' "$DEVICE_MAC"; sleep 6
-        printf 'exit\n'
-    } | bluetoothctl >/dev/null 2>&1
-    device_paired || die "Pairing failed. Put the device back in pairing mode and run the script again."
+    if bluetoothctl show | grep -q "Discovering: yes"; then
+        warn "Bluetooth discovery is still active (usually bluedevil-wizard/KDE)."
+        die "Close the KDE Bluetooth add-device window and rerun; pairing while discovery is active is unreliable."
+    fi
+
+    info "pairing interactively with a DisplayOnly agent"
+    info "if BlueZ displays a passkey, type it on the AK820 and press Enter on the AK820"
+    bluetoothctl pairable on >/dev/null 2>&1
+    bluetoothctl --agent DisplayOnly pair "$DEVICE_MAC"
+    device_paired || die "Pairing did not create an authenticated bond (Paired/Bonded is still no)."
+    bluetoothctl trust "$DEVICE_MAC" >/dev/null 2>&1
+    bluetoothctl connect "$DEVICE_MAC" >/dev/null 2>&1 || true
+    resume_bluedevil
+    trap - EXIT
     ok "paired and trusted"
 fi
 bluetoothctl trust "$DEVICE_MAC" >/dev/null 2>&1
@@ -217,6 +304,12 @@ mkdir -p "$FIXDIR" "$USERUNIT_DIR" "$(dirname "$MANAGED_FILE")"
 # Register the device as managed (reconnected by Pass B when paired but
 # disconnected, e.g. after the pre-suspend hook).
 touch "$MANAGED_FILE"
+# Remove stale identities for this same three-channel keyboard, including the
+# earlier incorrect deployment value. Managing more than one slot would make
+# the watchdog repeatedly connect channels that are not currently selected.
+for stale_mac in DC:56:10:AF:6D:85 DC:57:10:AF:6D:85 DC:57:14:AF:6D:85 DC:58:15:AF:6D:85; do
+    sed -i "\\|^${stale_mac}$|Id" "$MANAGED_FILE"
+done
 grep -qixF "$DEVICE_MAC" "$MANAGED_FILE" || printf '%s\n' "$DEVICE_MAC" >> "$MANAGED_FILE"
 ok "managed device list: $MANAGED_FILE"
 
