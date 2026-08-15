@@ -136,4 +136,3 @@ The report should be sent there with a link to the public reproduction
 repository and the sanitized evidence bundle. No firmware should be flashed
 until Ajazz confirms that it matches the exact hardware/region variant and
 provides a recovery procedure.
-

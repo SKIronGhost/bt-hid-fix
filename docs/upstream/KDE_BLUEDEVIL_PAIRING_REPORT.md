@@ -121,4 +121,3 @@ This report concerns first-time pairing coordination. A separate observed
 state—validly paired and connected HID-over-GATT with no kernel UHID/input
 device—belongs lower in the BlueZ/kernel/device-firmware stack and is not
 claimed to be caused by Bluedevil.
-
